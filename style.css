@@ -1,0 +1,417 @@
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+
+    /* degradê de cima para baixo (azul-marinho → azul claro); "fixed" = não rola com a página */
+    background: linear-gradient(to bottom, #0c1c31 0%, #112944 45%, #35537b 80%, #8299bf 100%) fixed;
+}
+
+.containerTop {
+    width: 100% ;
+    height: 60px;
+
+    margin:10px 0px 10px 0px;
+
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.titulo {
+   width: fit-content;
+}
+
+h1 {
+    color: rgb(236, 236, 236);
+    padding: 10px 10px 10px 10px;
+}
+
+.transporte {
+    width: fit-content;
+    height: auto;
+}
+
+.notificacoes {
+    width: fit-content;
+    height: auto;
+}
+
+.perfil {
+    width: fit-content;
+    height: auto;
+}
+
+.transporte img,
+.notificacoes img,
+.perfil img {
+    width: 60px;
+    height: 60px;
+}
+
+.containerPainel {
+    /*Painel que contem: acessoRapido, titulo, menu_salas*/
+    width: fit-content;
+    height: auto;
+
+    margin: 10px 20px 0px 20px;
+
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas:
+    "box-1 box-1 box-1"
+    "box-2 box-2 box-3"
+    "box-4 box-4 box-4";
+
+    /*Define GAP entre o acesso rápido e a próx. div*/
+    gap: 0px 8px;
+
+    justify-content: center;
+    align-items: center;
+   
+}
+
+#acessoRapido {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 1rem;
+}
+
+.btn-outline-secondary {
+    width: 100%;
+    height: 60px;
+    color: #FFFFFF;
+}
+
+
+#menu_salas,
+.dropdown-menu,
+.dropdown-item {
+    width: 200px;
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+    background-color:rgba(205, 196, 196, 0.70);
+    color: white;
+
+}
+
+#mapa-cc10 {
+    color: white;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.containerMapa {
+    width: 100%;
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    row-gap: 10px;
+    justify-items: center;
+    align-items: center;
+
+}
+
+/* Card de cada sala, organizado em grid:
+     coluna 1 (140px): a imagem da sala, ocupando as duas linhas
+     coluna 2 (1fr = todo o resto da largura): as cirurgias e, embaixo, o "+"
+
+     ┌──────────┬──────────────────────┐
+     │          │ 1. Cirurgia          │
+     │  sala    │ 2. Cirurgia          │   ← "sala cirurgias"
+     │          ├──────────────────────┤
+     │          │                  (+) │   ← "sala adicionar"
+     └──────────┴──────────────────────┘
+   Sem altura fixa: o card cresce conforme a sala tem mais cirurgias. */
+.salas {
+   width: 100%;
+   max-width: var(--largura-mapa);
+   border-radius: 16px;
+   border: none;
+   padding: 10px;
+   background-color:rgba(211, 203, 193, 0.6);
+
+   display: grid;
+   grid-template-columns: 120px 1fr 10px;
+   grid-template-rows: auto auto;
+   grid-template-areas:
+       "sala cirurgias ordem"
+       "sala cirurgias adicionar";
+   gap: 8px 12px;
+   align-items: start;
+   justify-items: end;
+   justify-content: space-between;
+}
+
+/* Área "sala": a imagem da sala (a largura vem da regra ".salas img", lá embaixo: 100% dos 140px) */
+.sala-imagem {
+    width: 100%;
+    grid-area: sala;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Área "cirurgias": uma lista com uma linha por cirurgia.
+   Também é um grid, mas de uma coluna só: cada item estica na largura toda. */
+.sala-cirurgias {
+    grid-area: cirurgias;
+    justify-self: stretch;   /* ocupa a coluna toda (o .salas manda os itens para a direita com justify-items: end) */
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    display: grid;
+    gap: 6px;
+}
+
+/* cada cirurgia agendada: um card escuro, criado pelo script.js */
+.cirurgia-card {
+    padding: 6px 10px;
+    border-radius: 10px;
+    background-color: rgba(16, 32, 57, 0.85);
+    color: rgb(236, 236, 236);
+    font-size: 14px;
+}
+
+.cirurgia-card:hover {
+    background-color: #008cff;
+    cursor: pointer;
+}
+
+/* cirurgia selecionada com um clique */
+.cirurgia-card.selecionada {
+    outline: 2px solid #008cff;
+    background-color: rgba(0, 140, 255, 0.35);
+}
+
+/* Área "ordem": as setas ▲▼, uma embaixo da outra */
+.sala-ordem {
+    grid-area: ordem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+}
+
+/* Área "adicionar": o "+" e, logo abaixo, a lixeira (uma coluna, como a .sala-ordem) */
+.sala-adicionar {
+    grid-area: adicionar;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sala-botao {
+
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 10px;
+    font-weight: bold;
+    line-height: 1;
+
+    background-color: rgba(32, 32, 63, 0.521);
+    color: rgb(236, 236, 236);
+    cursor: pointer;
+}
+
+.add{
+
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1;
+
+    background-color: rgba(32, 32, 63, 0.521);
+    color: rgb(236, 236, 236);
+    cursor: pointer;
+}
+
+.sala-botao:hover,
+.add:hover {
+    background-color: #008cff;
+}
+
+/* ===== Formulário de nova cirurgia (dialog aberto pelo botão "+") ===== */
+
+.dialogo-cirurgia {
+    width: min(92vw, 440px);
+    border: none;
+    border-radius: 16px;
+    padding: 16px;
+
+    background-color: rgba(127, 125, 122, 0.97);
+    color: rgb(236, 236, 236);
+}
+
+/* fundo escurecido atrás do formulário enquanto ele está aberto */
+.dialogo-cirurgia::backdrop {
+    background-color: rgba(16, 32, 57, 0.6);
+}
+
+.dialogo-cirurgia h3 {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+}
+
+/* cada campo: o texto do rótulo em cima, a caixa embaixo */
+.dialogo-cirurgia label {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* dois campos lado a lado (ex.: Data e Ordem) */
+.form-linha {
+    display: flex;
+    gap: 10px;
+}
+
+.form-checks {
+    margin-bottom: 10px;
+}
+
+.form-checks label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.form-checks .form-check-input {
+    margin-top: 0;
+}
+
+/* vazio não ocupa espaço; com texto, aparece em destaque */
+.form-mensagem {
+    min-height: 0;
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffd2d2;
+}
+
+.form-mensagem:empty {
+    display: none;
+}
+
+.form-botoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.salas img {
+    display: block;
+    width: 100%;
+}
+
+.salas img:hover {
+    transform: scale(1.2);
+    transition: 0.1s;
+}
+
+/* ===== Tablet: duas salas por linha ===== */
+@media (min-width: 768px) {
+    .titulo h1 {
+        font-size: 1.75rem;
+    }
+
+    .containerPainel {
+        margin-inline: auto;          /* centraliza o painel */
+    }
+
+    .containerMapa {
+        max-width: 960px;
+        margin-inline: auto;          /* centraliza o mapa */
+        padding-inline: 16px;
+
+        display: grid;                /* troca a coluna única por uma grade */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .salas {
+        max-width: none;              /* o card ocupa a coluna inteira da grade */
+        grid-template-columns: 150px 1fr 24px;   /* imagem maior e coluna das setas mais larga */
+    }
+
+    .cirurgia-card {
+        font-size: 15px;
+    }
+
+    .sala-botao,
+    .add,
+    .sala-adicionar {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+/* ===== Desktop: ainda duas salas por linha, mas tudo maior =====
+   (com três colunas a 1200px, a lista de cirurgias ficaria espremida ao lado da imagem grande) */
+@media (min-width: 1200px) {
+    .containerMapa {
+        max-width: 1300px;
+        gap: 16px;
+    }
+
+    .salas {
+        padding: 14px;
+        grid-template-columns: 190px 1fr 28px;
+        gap: 10px 16px;
+    }
+
+    .cirurgia-card {
+        padding: 8px 12px;
+        font-size: 16px;
+    }
+
+    .sala-botao,
+    .add,
+    .sala-adicionar {
+        width: 28px;
+        height: 28px;
+    }
+
+    .sala-botao {
+        font-size: 13px;
+    }
+
+    .add {
+        font-size: 24px;
+    }
+}
+
+/* ===== Telas largas: três salas por linha ===== */
+@media (min-width: 1600px) {
+    .containerMapa {
+        max-width: 1700px;
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

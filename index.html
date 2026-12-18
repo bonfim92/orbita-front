@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <title>HUB</title>
+</head>
+
+<body>
+
+    <header>
+        <section class="containerTop">
+
+            <div class="titulo"><h1>Órbita</h1></div>
+            <div class="transporte"><img src=".\Imagens\nave.png" alt="transporte"></div>
+            <div class="notificacoes"><img src=".\Imagens\sino.png" alt="notificações"></div>
+            <div class="perfil"><img src=".\Imagens\avatar.png" alt="perfil"></div>
+
+        </section>
+
+    </header>
+
+    <section class="containerPainel">
+
+        <div class="box" id="acessoRapido" style="grid-area: box-1">
+            <button
+                class="btn btn-outline-secondary"
+                type="button"
+                id="btn-cirurgias">
+                CME
+            </button>
+
+            <button
+                class="btn btn-outline-secondary"
+                type="button"
+                id="btn-preparo">
+                FARMÁCIA
+            </button>
+
+            <button
+                class="btn btn-outline-secondary"
+                type="button"
+                id="btn-demandas">
+                ALMOX
+            </button>
+        </div>
+
+        <div class="box"  id="mapa-cc10" style="grid-area: box-2">
+            <h2>Mapa CC10</h2>
+            <p id="mapa-data">#Script.js preenche aqui com a data de hoje</p>
+        </div>
+
+        <div class="box" style="grid-area: box-3">
+            <div class="dropdown_menu">
+                <button 
+                    class="btn-drop" 
+                    type="button" 
+                    id="menu_salas" 
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false">
+                    Todas as salas
+                </button>
+                        <ul class="dropdown-menu"
+                            aria-labelledby="menu_salas">
+                            <li><a class="dropdown-item" href="#">Sala 01</a></li>
+                            <li><a class="dropdown-item" href="#">Sala 02</a></li>
+                            <li><a class="dropdown-item" href="#">Sala 03</a></li>
+                            <li><a class="dropdown-item" href="#">Sala 04</a></li>
+                            <li><a class="dropdown-item" href="#">Sala 05</a></li>
+                            <li><a class="dropdown-item" href="#">Sala 06</a></li>
+                      </ul>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="containerMapa">
+
+        <div class="salas" data-sala="1">
+            <!-- área "sala": a imagem da sala -->
+            <img class="sala-imagem" src="./Imagens/sala-01.png" alt="Sala 01">
+            <div class="sala-ordem">
+                <button type="button" class="sala-botao mover-subir" title="Subir na fila" aria-label="Subir cirurgia selecionada na sala 01">▲</button>
+                <button type="button" class="sala-botao mover-descer" title="Descer na fila" aria-label="Descer cirurgia selecionada na sala 01">▼</button>
+            </div>
+            <!-- área "cirurgias": preenchida pelo script.js com as cirurgias da API -->
+            <ol class="sala-cirurgias"></ol>
+
+            <!-- área "adicionar" -->
+            <div class="sala-adicionar">
+                <button type="button" class="add" title="Adicionar cirurgia" aria-label="Adicionar cirurgia na sala 01">+</button>
+                <button type="button" class="sala-botao remover" title="Remover cirurgia" aria-label="Remover cirurgia selecionada na sala 01">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 12H7L6 9z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="salas" data-sala="2">
+            <!-- área "sala": a imagem da sala -->
+            <img class="sala-imagem" src="./Imagens/sala-02.png" alt="Sala 02">
+            <div class="sala-ordem">
+                <button type="button" class="sala-botao mover-subir" title="Subir na fila" aria-label="Subir cirurgia selecionada na sala 02">▲</button>
+                <button type="button" class="sala-botao mover-descer" title="Descer na fila" aria-label="Descer cirurgia selecionada na sala 02">▼</button>
+            </div>
+            <!-- área "cirurgias": preenchida pelo script.js com as cirurgias da API -->
+            <ol class="sala-cirurgias"></ol>
+
+            <!-- área "adicionar" -->
+            <div class="sala-adicionar">
+                <button type="button" class="add" title="Adicionar cirurgia" aria-label="Adicionar cirurgia na sala 02">+</button>
+                <button type="button" class="sala-botao remover" title="Remover cirurgia" aria-label="Remover cirurgia selecionada na sala 02">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 12H7L6 9z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="salas" data-sala="3">
+            <!-- área "sala": a imagem da sala -->
+            <img class="sala-imagem" src="./Imagens/sala-03.png" alt="Sala 03">
+            <div class="sala-ordem">
+                <button type="button" class="sala-botao mover-subir" title="Subir na fila" aria-label="Subir cirurgia selecionada na sala 03">▲</button>
+                <button type="button" class="sala-botao mover-descer" title="Descer na fila" aria-label="Descer cirurgia selecionada na sala 03">▼</button>
+            </div>
+            <!-- área "cirurgias": preenchida pelo script.js com as cirurgias da API -->
+            <ol class="sala-cirurgias"></ol>
+
+            <!-- área "adicionar" -->
+            <div class="sala-adicionar">
+                <button type="button" class="add" title="Adicionar cirurgia" aria-label="Adicionar cirurgia na sala 03">+</button>
+                <button type="button" class="sala-botao remover" title="Remover cirurgia" aria-label="Remover cirurgia selecionada na sala 03">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 12H7L6 9z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="salas" data-sala="4">
+            <!-- área "sala": a imagem da sala -->
+            <img class="sala-imagem" src="./Imagens/sala-04.png" alt="Sala 04">
+            <div class="sala-ordem">
+                <button type="button" class="sala-botao mover-subir" title="Subir na fila" aria-label="Subir cirurgia selecionada na sala 04">▲</button>
+                <button type="button" class="sala-botao mover-descer" title="Descer na fila" aria-label="Descer cirurgia selecionada na sala 04">▼</button>
+            </div>
+            <!-- área "cirurgias": preenchida pelo script.js com as cirurgias da API -->
+            <ol class="sala-cirurgias"></ol>
+
+            <!-- área "adicionar" -->
+            <div class="sala-adicionar">
+                <button type="button" class="add" title="Adicionar cirurgia" aria-label="Adicionar cirurgia na sala 04">+</button>
+                <button type="button" class="sala-botao remover" title="Remover cirurgia" aria-label="Remover cirurgia selecionada na sala 04">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 12H7L6 9z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="salas" data-sala="5">
+            <!-- área "sala": a imagem da sala -->
+            <img class="sala-imagem" src="./Imagens/sala-05.png" alt="Sala 05">
+            <div class="sala-ordem">
+                <button type="button" class="sala-botao mover-subir" title="Subir na fila" aria-label="Subir cirurgia selecionada na sala 05">▲</button>
+                <button type="button" class="sala-botao mover-descer" title="Descer na fila" aria-label="Descer cirurgia selecionada na sala 05">▼</button>
+            </div>
+            <!-- área "cirurgias": preenchida pelo script.js com as cirurgias da API -->
+            <ol class="sala-cirurgias"></ol>
+
+            <!-- área "adicionar" -->
+            <div class="sala-adicionar">
+                <button type="button" class="add" title="Adicionar cirurgia" aria-label="Adicionar cirurgia na sala 05">+</button>
+                <button type="button" class="sala-botao remover" title="Remover cirurgia" aria-label="Remover cirurgia selecionada na sala 05">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 12H7L6 9z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="salas" data-sala="6">
+            <!-- área "sala": a imagem da sala -->
+            <img class="sala-imagem" src="./Imagens/sala-06.png" alt="Sala 06">
+            <div class="sala-ordem">
+                <button type="button" class="sala-botao mover-subir" title="Subir na fila" aria-label="Subir cirurgia selecionada na sala 06">▲</button>
+                <button type="button" class="sala-botao mover-descer" title="Descer na fila" aria-label="Descer cirurgia selecionada na sala 06">▼</button>
+            </div>
+            <!-- área "cirurgias": preenchida pelo script.js com as cirurgias da API -->
+            <ol class="sala-cirurgias"></ol>
+
+            <!-- área "adicionar" -->
+            <div class="sala-adicionar">
+                <button type="button" class="add" title="Adicionar cirurgia" aria-label="Adicionar cirurgia na sala 06">+</button>
+                <button type="button" class="sala-botao remover" title="Remover cirurgia" aria-label="Remover cirurgia selecionada na sala 06">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 12H7L6 9z"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <dialog id="dialogo-cirurgia" class="dialogo-cirurgia" aria-labelledby="titulo-form-cirurgia">
+        <form id="form-cirurgia">
+            <h3 id="titulo-form-cirurgia">Nova cirurgia · Sala <span id="form-sala-numero"></span></h3>
+
+            <!-- preenchido pelo script.js com o data-sala do card -->
+            <input type="hidden" name="sala_numero">
+
+            <div class="form-linha">
+                <label>Data
+                    <input class="form-control" type="date" name="data" required>
+                </label>
+            </div>
+
+            <div class="form-linha">
+                <label>Procedimento
+                    <input class="form-control" type="text" name="procedimento" required>
+                </label>
+            </div>
+
+            <div class="form-linha">
+                <label>Paciente (iniciais)
+                    <input class="form-control" type="text" name="nome_paciente" required>
+                </label>
+            </div>
+            
+            <div class="form-linha">
+                <label>Idade do paciente
+                    <input class="form-control" type="number" name="idade_paciente" min="0" max="130" required>
+                </label>
+
+                <div class="form-checks">
+                    <label><input class="form-check-input" type="checkbox" name="anestesia"> Requer anestesista</label>
+                </div>
+            </div>
+
+            <div class="form-linha">
+                <label>Material específico
+                    <input class="form-control" type="text" name="material_especifico" placeholder="Deixe vazio se não houver">
+                </label>
+            </div>
+
+            <div class="form-checks">
+                <label><input class="form-check-input" type="checkbox" name="reserva_hemoderivados"> Reserva de hemoderivados</label>
+                <label><input class="form-check-input" type="checkbox" name="reserva_uti"> Vaga de UTI / UPO</label>
+                <label><input class="form-check-input" type="checkbox" name="requer_radiologia"> Requer radiologia</label>
+            </div>
+
+            <label>Observações
+                <textarea class="form-control" name="observacoes" rows="2"></textarea>
+            </label>
+
+            <!-- mensagens de erro 404 e 422 aparecem aqui -->
+            <p id="form-mensagem" class="form-mensagem" role="alert"></p>
+
+            <div class="form-botoes">
+                <button type="button" class="btn btn-outline-light" id="form-cancelar">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Salvar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+</body>
