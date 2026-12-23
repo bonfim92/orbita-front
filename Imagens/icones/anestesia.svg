@@ -1,0 +1,16 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#195;&#141;cone / Anestesia">
+<g id="surgical-cap">
+<path id="Vector" d="M6 8V6.5C6 3.8 8.4 2.5 12 2.5C15.6 2.5 18 3.8 18 6.5V8H6Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#92A6B9"/>
+</g>
+<g id="head">
+<path id="Vector_2" d="M6.5 8V10.5C6.5 13.8 8.7 16.5 12 16.5C15.3 16.5 17.5 13.8 17.5 10.5V8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#92A6B9"/>
+</g>
+<g id="surgical-mask">
+<path id="Vector_3" d="M8.5 11.5L12 10.5L15.5 11.5M8.5 11.5V14.8M8.5 11.5L6.5 10M15.5 11.5V14.8M15.5 11.5L17.5 10" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#92A6B9"/>
+</g>
+<g id="shoulders">
+<path id="Vector_4" d="M9 15.7V18M9 18L5.8 19C4.4 19.4 3.5 20.5 3.5 22H20.5C20.5 20.5 19.6 19.4 18.2 19L15 18M9 18L12 20L15 18M15 18V15.7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#92A6B9"/>
+</g>
+</g>
+</svg>

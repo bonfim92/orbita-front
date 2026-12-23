@@ -1,0 +1,12 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#195;&#141;cone / UTI">
+<g id="heart-rate">
+<path id="Vector" d="M5 6.5H9L10.5 3.5L12.5 9.5L14 6.5H19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#92A6B9"/>
+</g>
+<g id="hospital-bed">
+<path id="Vector_2" d="M3 11V21M21 15V21M3 18H21" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#92A6B9"/>
+<path id="Vector_3" d="M3 15H21V14C21 13.4696 20.7893 12.9609 20.4142 12.5858C20.0391 12.2107 19.5304 12 19 12H11" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#92A6B9"/>
+<path id="Vector_4" d="M6.5 11H9.5C10.3284 11 11 11.6716 11 12.5V13.5C11 14.3284 10.3284 15 9.5 15H6.5C5.67157 15 5 14.3284 5 13.5V12.5C5 11.6716 5.67157 11 6.5 11Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#92A6B9"/>
+</g>
+</g>
+</svg>

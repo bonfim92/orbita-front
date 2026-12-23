@@ -24,6 +24,11 @@
     --lista-borda-selecionada: #397d72;
     --lista-texto-selecionado: #eafff8;
     --lista-detalhe-selecionado: #b9ddd4;
+    --andamento-fundo: #15302d;          /* cirurgia em sala: fundo e listras */
+    --andamento-listra: #1f4540;
+    --limpeza-fundo: #2e2719;            /* sala em limpeza: fundo e listras (amarelo) */
+    --limpeza-listra: #423720;
+    --status-anestesia: #ff8fcf;         /* bolinha da sala na anestesia (rosa) */
 
     --acao-adicionar-fundo: #23423f;
     --acao-adicionar-borda: #3b6f64;
@@ -57,7 +62,17 @@
     --acao-remover-borda: #7a3f47;
     --acao-remover-icone: #ff9ea3;
 
+    /* requisitos da cirurgia (detalhes): cor do ícone, fundo e borda quando é "sim" */
+    --req-anestesia: #8fc7ff;   --req-anestesia-fundo: #1e3247;   --req-anestesia-borda: #3c6187;
+    --req-sangue: #ff8a8f;      --req-sangue-fundo: #3d2328;      --req-sangue-borda: #7a3f47;
+    --req-uti: #ffc773;         --req-uti-fundo: #3a3020;         --req-uti-borda: #76603a;
+    --req-raiox: #c3a6ff;       --req-raiox-fundo: #2c2645;       --req-raiox-borda: #5a4c8c;
+
     /* desenho dos ícones exportados do Figma */
+    --img-anestesia: url("Imagens/icones/anestesia.svg");
+    --img-sangue: url("Imagens/icones/sangue.svg");
+    --img-uti: url("Imagens/icones/uti.svg");
+    --img-raiox: url("Imagens/icones/raiox.svg");
     --img-orbita: url("Imagens/icones/orbita.svg");
     --img-nucleo: url("Imagens/icones/nucleo.svg");
     --img-tema: url("Imagens/icones/sol.svg");      /* no escuro aparece o sol: "ativar modo claro" */
@@ -94,6 +109,11 @@
     --lista-borda-selecionada: #7cc2b3;
     --lista-texto-selecionado: #0f5a4c;
     --lista-detalhe-selecionado: #2f7a6b;
+    --andamento-fundo: #e6f5f1;
+    --andamento-listra: #cdebe3;
+    --limpeza-fundo: #fcf4e3;
+    --limpeza-listra: #f4e3bd;
+    --status-anestesia: #c93a8a;
 
     --acao-adicionar-fundo: #e2f4ef;
     --acao-adicionar-borda: #9acfc3;
@@ -125,6 +145,11 @@
     --acao-remover-fundo: #fdecea;
     --acao-remover-borda: #eeb1ab;
     --acao-remover-icone: #c2413b;
+
+    --req-anestesia: #2f6fb5;   --req-anestesia-fundo: #e3eefa;   --req-anestesia-borda: #a9c8ec;
+    --req-sangue: #c2413b;      --req-sangue-fundo: #fdecea;      --req-sangue-borda: #eeb1ab;
+    --req-uti: #a86200;         --req-uti-fundo: #fbefd9;         --req-uti-borda: #ebc98f;
+    --req-raiox: #6b4bc4;       --req-raiox-fundo: #eee8fb;       --req-raiox-borda: #c9b8f0;
 
     --img-tema: url("Imagens/icones/lua.svg");       /* no claro aparece a lua: "ativar modo escuro" */
 }
@@ -169,6 +194,10 @@ body {
 .icone-mais       { --img: var(--img-mais); }
 .icone-lixeira    { --img: var(--img-lixeira); }
 .icone-foguete    { --img: var(--img-foguete); }
+.icone-anestesia  { --img: var(--img-anestesia); }
+.icone-sangue     { --img: var(--img-sangue); }
+.icone-uti        { --img: var(--img-uti); }
+.icone-raiox      { --img: var(--img-raiox); }
 
 /* contorno de foco para quem navega pelo teclado (Tab) */
 button:focus-visible {
@@ -415,6 +444,95 @@ button:focus-visible {
     color: var(--texto-primario);
 }
 
+/* bolinha do status da sala, embaixo do número.
+   Sem classe = liberada (verde); o script.js troca a classe conforme as cirurgias da sala */
+/* a linha do status: bolinha à esquerda, texto à direita */
+.sala-status-linha {
+    margin-top: 6px;
+    margin-left: -6px;               /* puxa para a esquerda (para dentro da margem do card),
+                                        afastando o texto da linha divisória à direita */
+    display: flex;
+    align-items: center;             /* a bolinha fica no meio da altura das duas linhas */
+    gap: 8px;
+}
+
+/* "Status:" em cima, o valor embaixo (a coluna da sala é estreita: 77px) */
+.sala-status-texto {
+    font-size: 10px;
+    line-height: 13px;
+    text-align: center;              /* "Status:" e o valor centralizados um sobre o outro */
+    color: var(--texto-suave);
+}
+
+.sala-status-valor {
+    display: block;
+    margin-top: 3px;                 /* espaço entre "Status:" e o valor */
+    white-space: nowrap;             /* "Em cirurgia" numa linha só */
+    font-weight: 600;
+    color: var(--texto-secundario);
+}
+
+.sala-status {
+    flex-shrink: 0;                  /* a bolinha não amassa quando o texto é comprido */
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--destaque);                      /* verde: liberada */
+}
+
+.sala-status.em-cirurgia {
+    background-color: var(--req-anestesia);                 /* azul: paciente em sala */
+}
+
+.sala-status.em-anestesia {
+    background-color: var(--status-anestesia);              /* rosa: paciente em sala ou em anestesia, cirurgia ainda não começou */
+}
+
+.sala-status.em-limpeza {
+    background-color: var(--req-uti);                       /* amarelo: limpeza */
+}
+
+/* vermelho: bloqueada. Ainda não é usada: a API não tem como bloquear uma sala */
+.sala-status.bloqueada {
+    background-color: var(--req-sangue);
+}
+
+/* espaço reservado para a equipe da sala (funcionalidade futura).
+   A borda tracejada indica "espaço reservado"; clicar abre o dialog da equipe */
+.sala-equipe {
+    width: calc(100% - 10px);        /* não encosta na linha divisória à direita */
+    margin-top: 12px;
+    padding: 6px 4px;
+    border: 1px dashed var(--borda-padrao);
+    border-radius: 7px;
+    background-color: transparent;
+
+    font-size: 10px;
+    line-height: 13px;
+    color: var(--texto-suave);
+    cursor: pointer;
+}
+
+.sala-equipe:hover {
+    border-color: var(--campo-borda);
+    color: var(--texto-secundario);
+}
+
+.sala-equipe:focus-visible {
+    outline: 2px solid var(--foco-anel);
+    outline-offset: 2px;
+}
+
+.sala-equipe-rotulo {
+    display: block;
+    font-weight: 600;
+    color: var(--texto-secundario);
+}
+
+.sala-equipe-resumo {
+    display: block;
+}
+
 /* Área "cirurgias": uma lista com uma linha por cirurgia */
 .sala-cirurgias {
     grid-area: cirurgias;
@@ -478,6 +596,79 @@ button:focus-visible {
     height: 24px;
     border-radius: 1.5px;
     background-color: var(--destaque);
+}
+
+/* paciente em sala: listras verdes diagonais que andam para a direita ("em andamento").
+   repeating-linear-gradient desenha as listras; a animação só desliza o fundo para o lado.
+   A distância do deslize (22.63px = 16px × √2) é exatamente uma listra na horizontal,
+   por isso o movimento emenda sem "pulo". */
+.cirurgia-card.em-andamento {
+    background-color: var(--andamento-fundo);
+    background-image: repeating-linear-gradient(
+        -45deg,
+        var(--andamento-listra) 0 8px,
+        transparent 8px 16px
+    );
+    background-size: 22.63px 22.63px;
+    animation: listras-andando 1.2s linear infinite;
+    color: var(--lista-detalhe-selecionado);
+}
+
+.cirurgia-card.em-andamento .cirurgia-procedimento {
+    color: var(--lista-texto-selecionado);
+}
+
+@keyframes listras-andando {
+    from { background-position: 0 0; }
+    to   { background-position: 22.63px 0; }
+}
+
+/* o último evento ao lado do paciente: "(Início da cirurgia · 09:10)", menor e com um espaço antes.
+   inline-block faz duas coisas: o texto não quebra no meio
+   e o risco da cirurgia encerrada não passa por cima dele (o evento continua legível) */
+.cirurgia-etapa {
+    display: inline-block;
+    margin-left: 10px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--texto-suave);
+}
+
+/* em sala: o evento fica no verde do texto do card */
+.cirurgia-card.em-andamento .cirurgia-etapa {
+    color: var(--lista-detalhe-selecionado);
+}
+
+/* paciente saiu, sala esperando a limpeza: as mesmas listras que andam, em amarelo */
+.cirurgia-card.em-limpeza {
+    background-color: var(--limpeza-fundo);
+    background-image: repeating-linear-gradient(
+        -45deg,
+        var(--limpeza-listra) 0 8px,
+        transparent 8px 16px
+    );
+    background-size: 22.63px 22.63px;
+    animation: listras-andando 1.2s linear infinite;
+}
+
+.cirurgia-card.em-limpeza .cirurgia-etapa {
+    color: var(--req-uti);           /* o amarelo/laranja dos ícones de requisito */
+}
+
+/* encerrada (sala liberada): riscada e mais apagada */
+.cirurgia-card.encerrada,
+.cirurgia-card.encerrada .cirurgia-procedimento {
+    color: var(--texto-suave);
+    text-decoration: line-through;
+}
+
+/* quem pediu ao sistema menos movimento (acessibilidade) vê as listras paradas */
+@media (prefers-reduced-motion: reduce) {
+    .cirurgia-card.em-andamento,
+    .cirurgia-card.em-limpeza,
+    .andamento-etapas li.atual::before {
+        animation: none;
+    }
 }
 
 /* aviso "Nenhuma cirurgia listada", com um tracinho na frente */
@@ -643,6 +834,45 @@ button:focus-visible {
 /* fundo atrás do formulário enquanto ele está aberto */
 .dialogo-cirurgia::backdrop {
     background-color: var(--fundo-veu);
+}
+
+/* dialog da equipe: uma linha por função (enfermagem, anestesista...) */
+.equipe-aviso {
+    margin: 6px 0 16px 0;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--texto-secundario);
+}
+
+.equipe-lista {
+    margin: 0 0 18px 0;
+    display: grid;
+    gap: 12px;
+}
+
+.equipe-funcao dt {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    color: var(--texto-secundario);
+}
+
+.equipe-funcao dd {
+    margin: 2px 0 0 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--texto-suave);
+}
+
+/* janela de aviso / confirmação: mais estreita, só um texto e os botões */
+.dialogo-aviso {
+    width: min(380px, calc(100% - 32px));
+}
+
+.aviso-texto {
+    margin: 0 0 18px 0;
+    font-size: 15px;
+    line-height: 22px;
 }
 
 .dialogo-cirurgia h3 {
@@ -826,8 +1056,345 @@ textarea.entrada-alta {
     filter: brightness(1.07);
 }
 
+/* ação que apaga algo (ex.: "Remover"): nas cores da lixeira */
+.botao-perigo {
+    border-color: var(--acao-remover-borda);
+    background-color: var(--acao-remover-fundo);
+    color: var(--acao-remover-icone);
+}
+
+/* ===== Detalhes da cirurgia (dialog aberto com dois cliques) ===== */
+
+/* texto corrido: procedimento em destaque, "paciente · idade · data" embaixo */
+.detalhes-resumo {
+    margin-top: 18px;
+}
+
+.detalhes-procedimento {
+    margin: 0 0 4px 0;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 24px;
+    color: var(--texto-primario);
+}
+
+.detalhes-paciente {
+    margin: 0;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--texto-secundario);
+}
+
+/* os 4 ícones de requisito, lado a lado */
+.requisitos {
+    margin-top: 18px;
+    display: flex;
+    gap: 8px;
+}
+
+/* cada requisito: quadradinho cinza ("não") */
+.requisito {
+    position: relative;              /* referência para posicionar o tooltip */
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--borda-padrao);
+    background-color: var(--controle-fundo);
+
+    display: grid;
+    place-items: center;
+}
+
+.requisito .icone {
+    width: 22px;
+    height: 22px;
+    color: var(--icone-suave);
+}
+
+/* cada tipo guarda as suas 3 cores em variáveis "locais" (--cor, --fundo, --borda)... */
+.requisito-anestesia { --cor: var(--req-anestesia); --fundo: var(--req-anestesia-fundo); --borda: var(--req-anestesia-borda); }
+.requisito-sangue    { --cor: var(--req-sangue);    --fundo: var(--req-sangue-fundo);    --borda: var(--req-sangue-borda); }
+.requisito-uti       { --cor: var(--req-uti);       --fundo: var(--req-uti-fundo);       --borda: var(--req-uti-borda); }
+.requisito-raiox     { --cor: var(--req-raiox);     --fundo: var(--req-raiox-fundo);     --borda: var(--req-raiox-borda); }
+
+/* ...e só usa essas cores quando o script.js põe a classe "ativo" ("sim") */
+.requisito.ativo {
+    border-color: var(--borda);
+    background-color: var(--fundo);
+}
+
+.requisito.ativo .icone {
+    color: var(--cor);
+}
+
+/* tooltip: ao passar o mouse (ou chegar pelo Tab), mostra o texto do atributo data-dica.
+   ::after é o balão e ::before a setinha; ficam escondidos até o :hover */
+.requisito::after,
+.requisito::before {
+    position: absolute;
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;            /* o balão não "rouba" o mouse */
+    transition: opacity 0.15s;
+}
+
+.requisito::after {
+    content: attr(data-dica);        /* o texto vem do HTML: "Requer anestesista: SIM" */
+    top: calc(100% + 8px);
+    left: -4px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    color: var(--fundo-app);         /* cores invertidas: claro no escuro, escuro no claro */
+    background-color: var(--texto-primario);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.requisito::before {
+    content: "";
+    top: calc(100% + 4px);
+    left: 16px;
+    width: 8px;
+    height: 8px;
+    background-color: var(--texto-primario);
+    transform: rotate(45deg);
+}
+
+.requisito:hover::after,
+.requisito:hover::before,
+.requisito:focus-visible::after,
+.requisito:focus-visible::before {
+    opacity: 1;
+}
+
+.requisito:focus-visible {
+    outline: 2px solid var(--foco-anel);
+    outline-offset: 2px;
+}
+
+/* material específico e observações: rótulo em cima, texto embaixo */
+.detalhes-campo {
+    margin-top: 18px;
+}
+
+.detalhes-rotulo {
+    margin: 0 0 4px 0;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--texto-secundario);
+}
+
+.detalhes-valor {
+    margin: 0;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--texto-primario);
+    overflow-wrap: anywhere;         /* quebra textos longos em vez de vazar */
+}
+
+/* barra de andamento */
+.andamento {
+    position: relative;              /* referência para o botão "Paciente em sala" ficar por cima */
+    margin: 18px 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--borda-padrao);
+    background-color: var(--lista-item);
+}
+
+.andamento-topo {
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.andamento-titulo {
+    font-weight: 600;
+    color: var(--texto-secundario);
+}
+
+.andamento-etapa {
+    font-weight: 500;
+    color: var(--texto-suave);
+    text-align: right;
+}
+
+.andamento-etapa.em-curso {
+    color: var(--destaque);
+}
+
+/* as 5 etapas: cada <li> é um pedaço da barra (::before) com o nome embaixo */
+.andamento-etapas {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));   /* 7 colunas iguais: "minmax(0, ...)" não deixa
+                                                            uma palavra comprida alargar a sua coluna */
+    gap: 4px;
+}
+
+.andamento-etapas li {
+    position: relative;              /* referência para o balão com o horário */
+    cursor: default;
+    font-size: 11px;
+    line-height: 14px;
+    text-align: center;
+    color: var(--texto-suave);
+}
+
+.andamento-etapas li::before {
+    content: "";
+    display: block;
+    height: 6px;
+    margin-bottom: 8px;
+    border-radius: 3px;
+    background-color: var(--borda-padrao);
+    transition: background-color 0.4s;   /* a cor "enche" suavemente quando a etapa avança */
+}
+
+.andamento-etapas li.feita {
+    font-weight: 500;
+    color: var(--texto-primario);
+}
+
+.andamento-etapas li.feita::before {
+    background-color: var(--destaque);
+}
+
+/* balão com o horário da etapa (texto do data-dica, preenchido pelo script.js).
+   Fica em cima da etapa, centralizado; o ::before já é a barrinha, então o balão é só o ::after */
+.andamento-etapas li::after {
+    content: attr(data-dica);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    padding: 6px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    color: var(--fundo-app);         /* cores invertidas, como no balão dos requisitos */
+    background-color: var(--texto-primario);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+}
+
+/* para o balão não passar da borda da janela (mesmo invisível ele ocupa espaço e faria a janela
+   rolar para o lado): as 3 primeiras etapas abrem o balão para a direita, as 3 últimas para a
+   esquerda; só a do meio fica centralizada.
+   nth-child(-n+3) = da 1ª à 3ª; nth-child(n+5) = da 5ª em diante */
+.andamento-etapas li:nth-child(-n+3)::after {
+    left: 0;
+    transform: none;
+}
+
+.andamento-etapas li:nth-child(n+5)::after {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
+.andamento-etapas li:hover::after,
+.andamento-etapas li:focus-visible::after {
+    opacity: 1;
+}
+
+.andamento-etapas li:focus-visible {
+    outline: 2px solid var(--foco-anel);
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+/* a etapa mais recente pulsa, para mostrar que é a que está acontecendo agora */
+.andamento-etapas li.atual::before {
+    animation: pulsar 1.6s ease-in-out infinite;
+}
+
+@keyframes pulsar {
+    50% { opacity: 0.45; }
+}
+
+/* paciente ainda não entrou: a barra fica desfocada e não responde ao mouse */
+.andamento.aguardando .andamento-conteudo {
+    filter: blur(2px);
+    opacity: 0.6;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* o botão "Paciente em sala": escondido, a não ser na fase "aguardando".
+   position: absolute + inset: 0 + margin: auto = centralizado por cima da barra */
+.andamento-entrada {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: max-content;
+    height: max-content;
+    margin: auto;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.andamento.aguardando .andamento-entrada {
+    display: block;
+}
+
+/* a linha do "Avançar", embaixo da barra, alinhada à direita */
+.andamento-acoes {
+    margin-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* não aparece antes da entrada (o botão de cima faz esse papel) nem depois da sala liberada */
+.andamento.aguardando .andamento-acoes,
+.andamento.encerrado .andamento-acoes {
+    display: none;
+}
+
+.andamento-acoes .botao {
+    padding: 7px 14px;               /* um pouco menor que os botões do rodapé */
+    font-size: 13px;
+    line-height: 18px;
+}
+
+/* botão esperando a resposta da API: apagado e sem clique repetido */
+.botao:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.andamento-mensagem {
+    margin: 10px 0 0 0;
+}
+
 /* ===== Celular: uma sala por linha, margens menores ===== */
 @media (max-width: 767px) {
+    /* 7 etapas numa janela estreita: letra menor e colunas mais juntas */
+    .andamento-etapas {
+        gap: 2px;
+    }
+
+    .andamento-etapas li {
+        font-size: 9px;
+        letter-spacing: -0.2px;
+    }
+
     .topo,
     .containerPainel {
         padding-inline: 16px;
