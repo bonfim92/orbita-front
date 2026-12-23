@@ -27,7 +27,7 @@ function carregarSalas() {
 
                         const item = document.createElement("li");
                         item.className = "cirurgia-card";
-                        item.textContent = ` ${cirurgia.procedimento} - ${cirurgia.nome_paciente} - ${cirurgia.idade_paciente}, anos`;
+                        item.textContent = ` ${cirurgia.procedimento} - ${cirurgia.nome_paciente} - ${cirurgia.idade_paciente} anos`;
                         if (cirurgia.id === selecionada) {
                             item.classList.add("selecionada");
                         }

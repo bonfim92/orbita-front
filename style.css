@@ -365,9 +365,10 @@ h1 {
         font-size: 15px;
     }
 
+    /* só os botões: a .sala-adicionar guarda dois botões (+ e lixeira),
+       e com altura fixa de um botão a lixeira ficava espremida */
     .sala-botao,
-    .add,
-    .sala-adicionar {
+    .add {
         width: 24px;
         height: 24px;
     }
@@ -393,8 +394,7 @@ h1 {
     }
 
     .sala-botao,
-    .add,
-    .sala-adicionar {
+    .add {
         width: 28px;
         height: 28px;
     }
