@@ -1,319 +1,785 @@
+/* ===== Cores e ícones do design (Figma) =====
+   Cada cor tem um nome (variável). O tema escuro é o padrão; o tema claro só troca os valores.
+   O botão sol/lua do topo muda o atributo data-tema da tag <html> (ver script.js). */
+:root {
+    --fundo-app: #10151c;
+    --fundo-veu: rgba(16, 21, 28, 0.82);        /* fundo escurecido atrás do formulário */
+    --superficie-cabecalho: #131a23;
+    --superficie-cartao: #171f2a;
+    --controle-fundo: #1c2734;
+    --borda-padrao: #2b3846;
+    --campo-borda: #5c7083;
+    --checkbox-borda: #678095;
+
+    --texto-primario: #f1f5fa;
+    --texto-secundario: #b3c2d1;
+    --texto-suave: #92a6b9;
+
+    --marca-base: #244440;
+    --marca-borda: #3f7067;
+    --destaque: #89e5d1;
+
+    --lista-item: #1e2936;
+    --lista-item-selecionado: #173937;
+    --lista-borda-selecionada: #397d72;
+    --lista-texto-selecionado: #eafff8;
+    --lista-detalhe-selecionado: #b9ddd4;
+
+    --acao-adicionar-fundo: #23423f;
+    --acao-adicionar-borda: #3b6f64;
+    --acao-primaria: #91d8c8;
+    --texto-sobre-primaria: #102c29;
+
+    --foco-anel: #b9e4ff;
+    --erro: #ffa6ab;
+
+    --vidro-fundo: rgba(140, 169, 190, 0.19);
+    --vidro-borda: rgba(196, 217, 232, 0.29);
+    --vidro-sombra: rgba(0, 0, 0, 0.44);
+    --menu-botao-fundo: rgba(38, 58, 73, 0.66);
+    --menu-botao-borda: rgba(169, 199, 216, 0.14);
+    --menu-hover-fundo: rgba(58, 82, 99, 0.91);
+    --menu-hover-borda: rgba(180, 217, 236, 0.47);
+    --menu-hover-texto: #f1f8fd;
+    --menu-clique-fundo: rgba(35, 77, 70, 0.96);
+    --menu-clique-borda: rgba(117, 206, 183, 0.62);
+    --menu-clique-texto: #e4fff6;
+
+    /* o "✓" da caixa marcada, na cor --texto-sobre-primaria */
+    --caixa-marca: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2 6 9.6l4.6-5' fill='none' stroke='%23102c29' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+    /* cores dos ícones (o desenho vem do arquivo SVG, a cor vem daqui) */
+    --icone-cor: #b3c2d1;
+    --icone-suave: #92a6b9;
+
+    /* lixeira vermelha, no mesmo modelo do "+" verde */
+    --acao-remover-fundo: #3d2328;
+    --acao-remover-borda: #7a3f47;
+    --acao-remover-icone: #ff9ea3;
+
+    /* desenho dos ícones exportados do Figma */
+    --img-orbita: url("Imagens/icones/orbita.svg");
+    --img-nucleo: url("Imagens/icones/nucleo.svg");
+    --img-tema: url("Imagens/icones/sol.svg");      /* no escuro aparece o sol: "ativar modo claro" */
+    --img-sino: url("Imagens/icones/sino.svg");
+    --img-usuario: url("Imagens/icones/usuario.svg");
+    --img-calendario: url("Imagens/icones/calendario.svg");
+    --img-cima: url("Imagens/icones/cima.svg");
+    --img-baixo: url("Imagens/icones/baixo.svg");
+    --img-mais: url("Imagens/icones/mais.svg");
+    --img-lixeira: url("Imagens/icones/lixeira.svg");
+    --img-foguete: url("Imagens/icones/foguete.svg");
+}
+
+:root[data-tema="claro"] {
+    --fundo-app: #eef2f6;
+    --fundo-veu: rgba(238, 242, 246, 0.85);
+    --superficie-cabecalho: #ffffff;
+    --superficie-cartao: #ffffff;
+    --controle-fundo: #ffffff;
+    --borda-padrao: #d5dde6;
+    --campo-borda: #b8c6d3;
+    --checkbox-borda: #9aaaba;
+
+    --texto-primario: #142030;
+    --texto-secundario: #4a5b6d;
+    --texto-suave: #6b7c8d;
+
+    --marca-base: #ddf3ee;
+    --marca-borda: #9acfc3;
+    --destaque: #1f8f7a;
+
+    --lista-item: #f2f5f8;
+    --lista-item-selecionado: #e2f4ef;
+    --lista-borda-selecionada: #7cc2b3;
+    --lista-texto-selecionado: #0f5a4c;
+    --lista-detalhe-selecionado: #2f7a6b;
+
+    --acao-adicionar-fundo: #e2f4ef;
+    --acao-adicionar-borda: #9acfc3;
+    --acao-primaria: #1f8f7a;
+    --texto-sobre-primaria: #ffffff;
+
+    /* estas quatro não têm versão clara no Figma: valores escolhidos para combinar */
+    --foco-anel: #2f7fc1;
+    --erro: #c2414b;
+    --menu-hover-fundo: #ffffff;
+    --menu-hover-borda: rgba(140, 160, 179, 0.65);
+    --menu-hover-texto: #142030;
+    --menu-clique-fundo: #e2f4ef;
+    --menu-clique-borda: #7cc2b3;
+    --menu-clique-texto: #0f5a4c;
+
+    --vidro-fundo: rgba(255, 255, 255, 0.55);
+    --vidro-borda: rgba(159, 177, 194, 0.55);
+    --vidro-sombra: rgba(20, 33, 48, 0.14);
+    --menu-botao-fundo: rgba(255, 255, 255, 0.8);
+    --menu-botao-borda: rgba(140, 160, 179, 0.35);
+
+    --caixa-marca: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2 6 9.6l4.6-5' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+    /* ícones mais escuros que no Figma (#4a5b6d): no fundo branco quase não apareciam */
+    --icone-cor: #2c3d50;
+    --icone-suave: #4a5b6d;
+
+    --acao-remover-fundo: #fdecea;
+    --acao-remover-borda: #eeb1ab;
+    --acao-remover-icone: #c2413b;
+
+    --img-tema: url("Imagens/icones/lua.svg");       /* no claro aparece a lua: "ativar modo escuro" */
+}
+
 body {
     min-height: 100vh;
     min-height: 100dvh;
     margin: 0;
 
-    /* degradê de cima para baixo (azul-marinho → azul claro); "fixed" = não rola com a página */
-    background: linear-gradient(to bottom, #0c1c31 0%, #112944 45%, #35537b 80%, #8299bf 100%) fixed;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--texto-primario);
+    background-color: var(--fundo-app);
 }
 
-.containerTop {
-    width: 100% ;
-    height: 60px;
+/* ===== Ícones =====
+   Cada ícone é um <span> pintado com a cor do texto (currentColor).
+   O arquivo SVG entra como "máscara" (mask): ele só diz ONDE pintar, e a cor vem do CSS.
+   Por isso o mesmo arquivo serve para os dois temas e para cores diferentes (+ verde, lixeira vermelha). */
+.icone {
+    display: block;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
 
-    margin:10px 0px 10px 0px;
+    color: var(--icone-cor);
+    background-color: currentColor;
+    -webkit-mask: var(--img) center / contain no-repeat;   /* -webkit- para o Safari */
+    mask: var(--img) center / contain no-repeat;
+}
+
+.icone-20 {
+    width: 20px;
+    height: 20px;
+}
+
+.icone-tema       { --img: var(--img-tema); }
+.icone-sino       { --img: var(--img-sino); }
+.icone-usuario    { --img: var(--img-usuario); }
+.icone-calendario { --img: var(--img-calendario); color: var(--icone-suave); }
+.icone-cima       { --img: var(--img-cima); }
+.icone-baixo      { --img: var(--img-baixo); }
+.icone-mais       { --img: var(--img-mais); }
+.icone-lixeira    { --img: var(--img-lixeira); }
+.icone-foguete    { --img: var(--img-foguete); }
+
+/* contorno de foco para quem navega pelo teclado (Tab) */
+button:focus-visible {
+    outline: 2px solid var(--foco-anel);
+    outline-offset: 1px;
+}
+
+/* ===== Topo: marca à esquerda, botões à direita ===== */
+.topo {
+    height: 73px;
+    padding: 0 40px;
 
     display: flex;
-    justify-content: space-evenly;
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: var(--superficie-cabecalho);
+    border-bottom: 1px solid var(--borda-padrao);
 }
 
 .titulo {
-   width: fit-content;
-}
-
-h1 {
-    color: rgb(236, 236, 236);
-    padding: 10px 10px 10px 10px;
-}
-
-.transporte {
-    width: fit-content;
-    height: auto;
-}
-
-.notificacoes {
-    width: fit-content;
-    height: auto;
-}
-
-.perfil {
-    width: fit-content;
-    height: auto;
-}
-
-.transporte img,
-.notificacoes img,
-.perfil img {
-    width: 60px;
-    height: 60px;
-}
-
-.containerPainel {
-    /*Painel que contem: acessoRapido, titulo, menu_salas*/
-    width: fit-content;
-    height: auto;
-
-    margin: 10px 20px 0px 20px;
-
-    display:grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    grid-template-areas:
-    "box-1 box-1 box-1"
-    "box-2 box-2 box-3"
-    "box-4 box-4 box-4";
-
-    /*Define GAP entre o acesso rápido e a próx. div*/
-    gap: 0px 8px;
-
-    justify-content: center;
-    align-items: center;
-   
-}
-
-#acessoRapido {
     display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    
     align-items: center;
-    justify-content: space-evenly;
-    gap: 1rem;
+    gap: 11px;
 }
 
-.btn-outline-secondary {
-    width: 100%;
-    height: 60px;
-    color: #FFFFFF;
-}
-
-
-#menu_salas,
-.dropdown-menu,
-.dropdown-item {
-    width: 200px;
-    padding: 5px;
-    border: none;
-    border-radius: 5px;
-    background-color:rgba(205, 196, 196, 0.70);
-    color: white;
-
-}
-
-#mapa-cc10 {
-    color: white;
-    align-items: center;
-    display: flex;
-    flex-direction: column;
-}
-
-.containerMapa {
-    width: 100%;
+.titulo h1 {
     margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 28px;
+    letter-spacing: -0.8px;
+    color: var(--texto-primario);
+}
+
+/* o quadradinho da marca: a órbita (inclinada) com o núcleo no meio */
+.marca {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: 1px solid var(--marca-borda);
+    background-color: var(--marca-base);
+
+    display: grid;
+    place-items: center;
+}
+
+.marca-orbita,
+.marca-nucleo {
+    grid-area: 1 / 1;          /* os dois na mesma célula: um por cima do outro */
+    background-color: var(--destaque);   /* mesma técnica dos ícones: o SVG é a máscara */
+    -webkit-mask: var(--img) center / contain no-repeat;
+    mask: var(--img) center / contain no-repeat;
+}
+
+.marca-orbita {
+    --img: var(--img-orbita);
+    width: 20px;
+    height: 10px;
+    transform: rotate(-29deg);
+}
+
+.marca-nucleo {
+    --img: var(--img-nucleo);
+    width: 6px;
+    height: 6px;
+}
+
+.topo-acoes {
+    display: flex;
+    gap: 12px;
+}
+
+.botao-icone {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 9px;
+    border: 1px solid var(--borda-padrao);
+    background-color: var(--controle-fundo);
+
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.botao-icone:hover {
+    border-color: var(--campo-borda);
+}
+
+/* ===== Painel: título "Mapa CC10" + data à esquerda, "Todas as salas" à direita ===== */
+.containerPainel {
+    max-width: 1280px;
+    margin: 27px auto 14px auto;
+    padding: 0 40px;
 
     display: flex;
-    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+}
 
-    row-gap: 10px;
-    justify-items: center;
+#mapa-cc10 h2 {
+    margin: 0;
+    font-size: 39px;
+    font-weight: 600;
+    line-height: 46px;
+    letter-spacing: -1.7px;
+    color: var(--texto-primario);
+}
+
+.mapa-dia {
+    margin: 9px 0 4px 0;
+
+    display: flex;
     align-items: center;
+    gap: 8px;
 
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 19px;
+    letter-spacing: 0.2px;
+    color: var(--texto-secundario);
+}
+
+.dropdown_menu {
+    margin-bottom: 12px;
+}
+
+#menu_salas {
+    height: 42px;
+    padding: 0 16px 0 13px;
+    border-radius: 9px;
+    border: 1px solid var(--borda-padrao);
+    background-color: var(--controle-fundo);
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--texto-primario);
+    cursor: pointer;
+}
+
+#menu_salas:hover {
+    border-color: var(--campo-borda);
+}
+
+/* a lista que abre ao clicar (o Bootstrap cuida de abrir e fechar) */
+.dropdown-menu {
+    min-width: 162px;
+    padding: 6px;
+    border-radius: 9px;
+    border: 1px solid var(--borda-padrao);
+    background-color: var(--superficie-cartao);
+}
+
+.dropdown-item {
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--texto-primario);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: var(--lista-item);
+    color: var(--texto-primario);
+}
+
+/* ===== Mapa: as salas em duas colunas ===== */
+.containerMapa {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px 120px 40px;      /* espaço embaixo para o menu flutuante não cobrir a última sala */
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 16px;
 }
 
 /* Card de cada sala, organizado em grid:
-     coluna 1 (140px): a imagem da sala, ocupando as duas linhas
-     coluna 2 (1fr = todo o resto da largura): as cirurgias e, embaixo, o "+"
+     coluna 1 (77px): a identificação da sala, ocupando as duas linhas
+     coluna 2 (1fr = todo o resto da largura): as cirurgias
+     coluna 3 (30px): as setas em cima e o "+" e a lixeira embaixo
 
-     ┌──────────┬──────────────────────┐
-     │          │ 1. Cirurgia          │
-     │  sala    │ 2. Cirurgia          │   ← "sala cirurgias"
-     │          ├──────────────────────┤
-     │          │                  (+) │   ← "sala adicionar"
-     └──────────┴──────────────────────┘
-   Sem altura fixa: o card cresce conforme a sala tem mais cirurgias. */
+     ┌──────┬──────────────────────┬────┐
+     │ SALA │ Cirurgia             │ ▲▼ │   ← "sala cirurgias ordem"
+     │  01  │ Cirurgia             │    │
+     │      │                      │ +🗑 │   ← "sala cirurgias adicionar"
+     └──────┴──────────────────────┴────┘
+   Altura mínima de 192px: o card cresce se a sala tiver muitas cirurgias. */
 .salas {
-   width: 100%;
-   max-width: var(--largura-mapa);
-   border-radius: 16px;
-   border: none;
-   padding: 10px;
-   background-color:rgba(211, 203, 193, 0.6);
+    min-height: 192px;
+    padding: 18px;
+    border-radius: 13px;
+    border: 1px solid var(--borda-padrao);
+    background-color: var(--superficie-cartao);
 
-   display: grid;
-   grid-template-columns: 120px 1fr 10px;
-   grid-template-rows: auto auto;
-   grid-template-areas:
-       "sala cirurgias ordem"
-       "sala cirurgias adicionar";
-   gap: 8px 12px;
-   align-items: start;
-   justify-items: end;
-   justify-content: space-between;
+    display: grid;
+    grid-template-columns: 77px 1fr 30px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "sala cirurgias ordem"
+        "sala cirurgias adicionar";
+    column-gap: 16px;
 }
 
-/* Área "sala": a imagem da sala (a largura vem da regra ".salas img", lá embaixo: 100% dos 140px) */
-.sala-imagem {
-    width: 100%;
+/* Área "sala": tracinho, "SALA" e o número grande, com a linha separadora à direita */
+.sala-id {
     grid-area: sala;
-    cursor: pointer;
+    border-right: 1px solid var(--borda-padrao);
+
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
 }
 
-/* Área "cirurgias": uma lista com uma linha por cirurgia.
-   Também é um grid, mas de uma coluna só: cada item estica na largura toda. */
+.sala-marcador {
+    width: 14px;
+    height: 2px;
+    margin-top: 3px;
+    border-radius: 1px;
+    background-color: var(--texto-suave);
+}
+
+.sala-rotulo {
+    margin-top: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 1.5px;
+    color: var(--texto-secundario);
+}
+
+.sala-numero {
+    margin-left: -2px;
+    font-size: 42px;
+    font-weight: 500;
+    line-height: 48px;
+    letter-spacing: -2.6px;
+    color: var(--texto-primario);
+}
+
+/* Área "cirurgias": uma lista com uma linha por cirurgia */
 .sala-cirurgias {
     grid-area: cirurgias;
-    justify-self: stretch;   /* ocupa a coluna toda (o .salas manda os itens para a direita com justify-items: end) */
 
     list-style: none;
     margin: 0;
     padding: 0;
 
     display: grid;
-    gap: 6px;
+    align-content: start;
+    gap: 8px;
 }
 
-/* cada cirurgia agendada: um card escuro, criado pelo script.js */
+/* sem cirurgias: o aviso fica no meio do card (o script.js põe a classe "vazia") */
+.sala-cirurgias.vazia {
+    align-content: center;
+}
+
+/* cada cirurgia agendada, criada pelo script.js:
+   o procedimento em destaque e o resto (paciente - idade) mais apagado */
 .cirurgia-card {
-    padding: 6px 10px;
-    border-radius: 10px;
-    background-color: rgba(16, 32, 57, 0.85);
-    color: rgb(236, 236, 236);
+    position: relative;
+    padding: 11px 12px;
+    border-radius: 7px;
+    background-color: var(--lista-item);
+
     font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--texto-secundario);
+    cursor: pointer;
+}
+
+.cirurgia-procedimento {
+    color: var(--texto-primario);
 }
 
 .cirurgia-card:hover {
-    background-color: #008cff;
-    cursor: pointer;
+    box-shadow: inset 0 0 0 1px var(--campo-borda);
 }
 
-/* cirurgia selecionada com um clique */
+/* cirurgia selecionada com um clique: fundo verde, borda e a barrinha à esquerda */
 .cirurgia-card.selecionada {
-    outline: 2px solid #008cff;
-    background-color: rgba(0, 140, 255, 0.35);
+    padding: 10px 11px;              /* 1px a menos de cada lado por causa da borda */
+    border: 1px solid var(--lista-borda-selecionada);
+    background-color: var(--lista-item-selecionado);
+    box-shadow: none;
+    color: var(--lista-detalhe-selecionado);
 }
 
-/* Área "ordem": as setas ▲▼, uma embaixo da outra */
+.cirurgia-card.selecionada .cirurgia-procedimento {
+    color: var(--lista-texto-selecionado);
+}
+
+.cirurgia-card.selecionada::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 8px;
+    width: 3px;
+    height: 24px;
+    border-radius: 1.5px;
+    background-color: var(--destaque);
+}
+
+/* aviso "Nenhuma cirurgia listada", com um tracinho na frente */
+.cirurgia-vazia {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--texto-suave);
+}
+
+.cirurgia-vazia::before {
+    content: "";
+    width: 16px;
+    height: 2px;
+    border-radius: 1px;
+    background-color: var(--texto-suave);
+}
+
+/* Área "ordem" (setas) e área "adicionar" (+ e lixeira): uma coluna de botões cada */
+.sala-ordem,
+.sala-adicionar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
 .sala-ordem {
     grid-area: ordem;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-
 }
 
-/* Área "adicionar": o "+" e, logo abaixo, a lixeira (uma coluna, como a .sala-ordem) */
 .sala-adicionar {
     grid-area: adicionar;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    align-self: end;                 /* fica no pé do card */
 }
 
 .sala-botao {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 7px;
+    border: 1px solid var(--borda-padrao);
+    background-color: var(--controle-fundo);
 
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    border: none;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 10px;
-    font-weight: bold;
-    line-height: 1;
-
-    background-color: rgba(32, 32, 63, 0.521);
-    color: rgb(236, 236, 236);
+    display: grid;
+    place-items: center;
     cursor: pointer;
 }
 
-.add{
-
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    border: none;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 20px;
-    font-weight: bold;
-    line-height: 1;
-
-    background-color: rgba(32, 32, 63, 0.521);
-    color: rgb(236, 236, 236);
-    cursor: pointer;
+.sala-botao:hover {
+    border-color: var(--campo-borda);
 }
 
-.sala-botao:hover,
+/* o "+" tem cor própria (verde) */
+.add {
+    border-color: var(--acao-adicionar-borda);
+    background-color: var(--acao-adicionar-fundo);
+}
+
+.add .icone {
+    color: var(--destaque);
+}
+
 .add:hover {
-    background-color: #008cff;
+    border-color: var(--destaque);
+}
+
+/* a lixeira, no mesmo modelo, em vermelho */
+.remover {
+    border-color: var(--acao-remover-borda);
+    background-color: var(--acao-remover-fundo);
+}
+
+.remover .icone {
+    color: var(--acao-remover-icone);
+}
+
+.remover:hover {
+    border-color: var(--acao-remover-icone);
+}
+
+/* ===== Menu de apoio: barra "de vidro" flutuando no rodapé ===== */
+.menu-apoio {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);     /* centraliza na tela */
+    z-index: 10;
+
+    width: min(532px, calc(100% - 32px));
+    height: 76px;
+    padding: 8px;
+    border-radius: 30px;
+    border: 1px solid var(--vidro-borda);
+    background-color: var(--vidro-fundo);
+    box-shadow: 0 8px 20px var(--vidro-sombra);
+    backdrop-filter: blur(14px);     /* desfoca o que passa por baixo */
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.menu-botao {
+    flex: 1;
+    height: 44px;
+    padding: 0 6px;
+    border-radius: 22px;
+    border: 1px solid var(--menu-botao-borda);
+    background-color: var(--menu-botao-fundo);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.75px;
+    white-space: nowrap;
+    color: var(--texto-secundario);
+    cursor: pointer;
+}
+
+/* o foguete acompanha a cor do texto do botão (inclusive no hover e no clique) */
+.menu-botao .icone {
+    color: inherit;
+}
+
+.menu-botao:hover {
+    border-color: var(--menu-hover-borda);
+    background-color: var(--menu-hover-fundo);
+    color: var(--menu-hover-texto);
+}
+
+/* enquanto o botão está pressionado */
+.menu-botao:active {
+    border-color: var(--menu-clique-borda);
+    background-color: var(--menu-clique-fundo);
+    color: var(--menu-clique-texto);
+}
+
+/* foco pelo teclado: borda de 2px, como no design */
+.menu-botao:focus-visible {
+    outline: none;
+    border: 2px solid var(--foco-anel);
 }
 
 /* ===== Formulário de nova cirurgia (dialog aberto pelo botão "+") ===== */
 
 .dialogo-cirurgia {
-    width: min(92vw, 440px);
-    border: none;
-    border-radius: 16px;
-    padding: 16px;
-
-    background-color: rgba(127, 125, 122, 0.97);
-    color: rgb(236, 236, 236);
+    width: min(464px, calc(100% - 32px));
+    padding: 20px 24px;
+    border-radius: 13px;
+    border: 1px solid var(--borda-padrao);
+    background-color: var(--superficie-cartao);
+    color: var(--texto-primario);
 }
 
-/* fundo escurecido atrás do formulário enquanto ele está aberto */
+/* fundo atrás do formulário enquanto ele está aberto */
 .dialogo-cirurgia::backdrop {
-    background-color: rgba(16, 32, 57, 0.6);
+    background-color: var(--fundo-veu);
 }
 
 .dialogo-cirurgia h3 {
-    font-size: 1.15rem;
-    margin-bottom: 12px;
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 28px;
+    color: var(--texto-primario);
 }
 
 /* cada campo: o texto do rótulo em cima, a caixa embaixo */
-.dialogo-cirurgia label {
-    display: block;
+.campo {
     width: 100%;
-    margin-bottom: 10px;
+    padding-bottom: 6px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
     font-size: 14px;
+    line-height: 21px;
+    color: var(--texto-secundario);
 }
 
-/* dois campos lado a lado (ex.: Data e Ordem) */
+.campo-primeiro {
+    padding-top: 14px;
+}
+
+.campo-observacoes {
+    padding-top: 12px;
+}
+
+.entrada {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 9px;
+    border: 1px solid var(--campo-borda);
+    background-color: var(--controle-fundo);
+
+    font: inherit;
+    color: var(--texto-primario);
+    color-scheme: dark;              /* deixa o calendário do campo de data no tema certo */
+}
+
+:root[data-tema="claro"] .entrada {
+    color-scheme: light;
+}
+
+.entrada-data {
+    height: 40px;
+}
+
+textarea.entrada {
+    height: 62px;                    /* Observações */
+    padding: 10px 12px;
+    resize: vertical;
+}
+
+textarea.entrada-alta {
+    height: 88px;                    /* Material específico */
+}
+
+.entrada::placeholder {
+    color: var(--texto-suave);
+}
+
+/* campo em foco: borda clara de 2px */
+.entrada:focus {
+    outline: none;
+    border-color: var(--foco-anel);
+    box-shadow: 0 0 0 1px var(--foco-anel);
+}
+
+/* campo obrigatório deixado vazio (o navegador marca depois que a pessoa mexe nele) */
+.entrada:user-invalid {
+    border-color: var(--erro);
+}
+
+/* dois campos lado a lado: Paciente e Idade */
 .form-linha {
     display: flex;
-    gap: 10px;
+    gap: 12px;
 }
 
+.campo-idade {
+    flex: 0 0 132px;
+}
+
+/* as quatro caixas de marcar */
 .form-checks {
-    margin-bottom: 10px;
+    padding: 12px 0 10px 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
 }
 
 .form-checks label {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 4px;
-}
 
-.form-checks .form-check-input {
-    margin-top: 0;
-}
-
-/* vazio não ocupa espaço; com texto, aparece em destaque */
-.form-mensagem {
-    min-height: 0;
-    margin: 0 0 10px 0;
     font-size: 14px;
-    font-weight: bold;
-    color: #ffd2d2;
+    line-height: 21px;
+    color: var(--texto-secundario);
+    cursor: pointer;
+}
+
+.caixa {
+    appearance: none;                /* tira a caixa padrão do navegador para usar a do design */
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    flex-shrink: 0;
+    border-radius: 3.5px;
+    border: 1px solid var(--checkbox-borda);
+    background-color: var(--controle-fundo);
+    cursor: pointer;
+}
+
+.caixa:checked {
+    border-color: var(--acao-primaria);
+    background: var(--caixa-marca) center / 12px no-repeat, var(--acao-primaria);
+}
+
+.caixa:focus-visible {
+    outline: 2px solid var(--foco-anel);
+    outline-offset: 1px;
+}
+
+/* vazio não ocupa espaço; com texto, aparece na cor de erro */
+.form-mensagem {
+    margin: 0 0 10px 0;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--erro);
 }
 
 .form-mensagem:empty {
@@ -321,97 +787,84 @@ h1 {
 }
 
 .form-botoes {
+    padding-top: 16px;
+    border-top: 1px solid var(--borda-padrao);
+
     display: flex;
     justify-content: flex-end;
-    gap: 8px;
+    gap: 10px;
 }
 
-.salas img {
-    display: block;
-    width: 100%;
+.botao {
+    padding: 10px 16px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    cursor: pointer;
 }
 
-.salas img:hover {
-    transform: scale(1.2);
-    transition: 0.1s;
+.botao-secundario {
+    border-color: var(--borda-padrao);
+    background-color: var(--controle-fundo);
+    color: var(--texto-primario);
 }
 
-/* ===== Tablet: duas salas por linha ===== */
-@media (min-width: 768px) {
-    .titulo h1 {
-        font-size: 1.75rem;
-    }
+.botao-secundario:hover {
+    border-color: var(--campo-borda);
+}
 
+.botao-primario {
+    border-color: var(--acao-primaria);
+    background-color: var(--acao-primaria);
+    color: var(--texto-sobre-primaria);
+}
+
+.botao-primario:hover {
+    filter: brightness(1.07);
+}
+
+/* ===== Celular: uma sala por linha, margens menores ===== */
+@media (max-width: 767px) {
+    .topo,
     .containerPainel {
-        margin-inline: auto;          /* centraliza o painel */
-    }
-
-    .containerMapa {
-        max-width: 960px;
-        margin-inline: auto;          /* centraliza o mapa */
         padding-inline: 16px;
-
-        display: grid;                /* troca a coluna única por uma grade */
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
     }
 
-    .salas {
-        max-width: none;              /* o card ocupa a coluna inteira da grade */
-        grid-template-columns: 150px 1fr 24px;   /* imagem maior e coluna das setas mais larga */
-    }
-
-    .cirurgia-card {
-        font-size: 15px;
-    }
-
-    /* só os botões: a .sala-adicionar guarda dois botões (+ e lixeira),
-       e com altura fixa de um botão a lixeira ficava espremida */
-    .sala-botao,
-    .add {
-        width: 24px;
-        height: 24px;
-    }
-}
-
-/* ===== Desktop: ainda duas salas por linha, mas tudo maior =====
-   (com três colunas a 1200px, a lista de cirurgias ficaria espremida ao lado da imagem grande) */
-@media (min-width: 1200px) {
     .containerMapa {
-        max-width: 1300px;
-        gap: 16px;
+        padding: 0 16px 120px 16px;  /* espaço para o menu flutuante não cobrir a última sala */
+        grid-template-columns: 1fr;
     }
 
-    .salas {
-        padding: 14px;
-        grid-template-columns: 190px 1fr 28px;
-        gap: 10px 16px;
+    #mapa-cc10 h2 {
+        font-size: 30px;
+        line-height: 36px;
     }
 
-    .cirurgia-card {
-        padding: 8px 12px;
-        font-size: 16px;
+    /* menu de apoio: os 4 botões numa linha só, menores */
+    .menu-apoio {
+        height: 78px;                /* 1,5× os 52px anteriores */
+        padding: 8px 6px;
+        gap: 4px;
+        border-radius: 30px;
     }
 
-    .sala-botao,
-    .add {
-        width: 28px;
-        height: 28px;
+    .menu-botao {
+        flex: 1 1 auto;              /* cada botão do tamanho do seu texto: TRANSPORTE fica mais largo que CME */
+        height: 60px;
+        padding: 0 6px;
+        border-radius: 22px;
+        gap: 4px;
+
+        font-size: 10px;
+        line-height: 14px;
+        letter-spacing: 0.3px;
     }
 
-    .sala-botao {
-        font-size: 13px;
-    }
-
-    .add {
-        font-size: 24px;
-    }
-}
-
-/* ===== Telas largas: três salas por linha ===== */
-@media (min-width: 1600px) {
-    .containerMapa {
-        max-width: 1700px;
-        grid-template-columns: repeat(3, 1fr);
+    .menu-botao .icone-20 {          /* foguete menor */
+        width: 14px;
+        height: 14px;
     }
 }

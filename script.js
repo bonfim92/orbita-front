@@ -21,13 +21,27 @@ function carregarSalas() {
                 if (!card) return;
 
                 const lista = card.querySelector(".sala-cirurgias");
-                lista.innerHTML = ""; 
+                lista.innerHTML = "";
+
+                // sala sem cirurgias hoje: mostra o aviso (a classe "vazia" centraliza ele no card)
+                lista.classList.toggle("vazia", sala.cirurgias.length === 0);
+                if (sala.cirurgias.length === 0) {
+                    const aviso = document.createElement("li");
+                    aviso.className = "cirurgia-vazia";
+                    aviso.textContent = "Nenhuma cirurgia listada";
+                    lista.appendChild(aviso);
+                }
 
                 sala.cirurgias.forEach(cirurgia => {
 
                         const item = document.createElement("li");
                         item.className = "cirurgia-card";
-                        item.textContent = ` ${cirurgia.procedimento} - ${cirurgia.nome_paciente} - ${cirurgia.idade_paciente} anos`;
+
+                        // o procedimento fica num <span> próprio para ter outra cor (ver .cirurgia-procedimento no CSS)
+                        const procedimento = document.createElement("span");
+                        procedimento.className = "cirurgia-procedimento";
+                        procedimento.textContent = cirurgia.procedimento;
+                        item.append(procedimento, ` - ${cirurgia.nome_paciente} - ${cirurgia.idade_paciente} anos`);
                         if (cirurgia.id === selecionada) {
                             item.classList.add("selecionada");
                         }
@@ -179,4 +193,15 @@ document.querySelectorAll(".remover").forEach(botao => {
     botao.addEventListener("click", () => {
         if (selecionada) removerCirurgia(selecionada);
     });
+});
+
+// ===== Tema claro / escuro (botão sol/lua no topo) =====
+const botaoTema = document.getElementById("btn-tema");
+
+botaoTema.addEventListener("click", () => {
+    const html = document.documentElement;              // a tag <html>
+    const estavaClaro = html.dataset.tema === "claro";  // lê o atributo data-tema
+
+    html.dataset.tema = estavaClaro ? "escuro" : "claro";   // o style.css troca as cores por este atributo
+    botaoTema.setAttribute("aria-label", estavaClaro ? "Ativar modo claro" : "Ativar modo escuro");
 });
